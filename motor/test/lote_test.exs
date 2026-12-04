@@ -21,12 +21,19 @@ defmodule Cotizador.LoteAceptacionTest do
   end
 
   test "mil embarques conservan totales, puentes y orden de los rechazos" do
-    lote = for id <- 1..1000 do
-      %{id: id, peso_kg: if(rem(id, 5) == 0, do: 0, else: 1000),
-        distancia_km: id, tipo: :general,
-        puente: if(rem(id, 2) == 0, do: :colombia, else: :comercio_mundial),
-        numero_un: nil, permiso: nil}
-    end
+    lote =
+      for id <- 1..1000 do
+        %{
+          id: id,
+          peso_kg: if(rem(id, 5) == 0, do: 0, else: 1000),
+          distancia_km: id,
+          tipo: :general,
+          puente: if(rem(id, 2) == 0, do: :colombia, else: :comercio_mundial),
+          numero_un: nil,
+          permiso: nil
+        }
+      end
+
     assert Cotizador.Lote.resumen(lote, @reglas) == Cotizador.resumen(lote, @reglas)
   end
 end
