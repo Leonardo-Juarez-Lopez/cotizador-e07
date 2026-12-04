@@ -44,3 +44,30 @@ defmodule SinMutacion do
     end)
   end
 end
+
+# Datos de prueba
+embarques = [
+  %{peso_kg: 10, distancia_km: 600, tipo: "A"},
+  %{peso_kg: 20, distancia_km: 400, tipo: "B"},
+  %{peso_kg: 30, distancia_km: 100, tipo: "A"}
+]
+
+# Pruebas de las funciones
+IO.puts("--- Resultados del Ejercicio ---")
+
+total = SinMutacion.total_pesos(embarques)
+IO.inspect(total, label: "1. Total pesos")
+
+urgentes = SinMutacion.marcar_urgentes(embarques)
+IO.inspect(urgentes, label: "2. Urgentes marcados")
+
+precios = [100, 200, 300]
+descuentos = SinMutacion.aplicar_descuento(precios, 15)
+IO.inspect(descuentos, label: "3. Precios con descuento")
+
+tipos = SinMutacion.contar_por_tipo(embarques)
+IO.inspect(tipos, label: "4. Conteo por tipo")
+
+ids = [1, 2, 2, 3, 1, 4]
+unicos = SinMutacion.sin_duplicados(ids)
+IO.inspect(unicos, label: "5. Sin duplicados")
